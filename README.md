@@ -1,21 +1,34 @@
-# account-state-check: AI browser agent testing for staging apps, verified against your database
+<div align="center">
 
-**See what a free, paid or lapsed account can really do on your staging app, with the database as the judge.**
+# account-state-check
 
-[![tests](https://github.com/emoubarak/account-state-check/actions/workflows/tests.yml/badge.svg)](https://github.com/emoubarak/account-state-check/actions/workflows/tests.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](pyproject.toml)
+**AI browser-agent E2E testing for staging apps, where your database gives the real pass/fail verdict.**
 
-![account-state-check audit on the bundled demo app: PASS, then FAIL once a silent billing regression ships, while the agent still says done](docs/demo.gif)
+[![Tests](https://github.com/emoubarak/account-state-check/actions/workflows/tests.yml/badge.svg)](https://github.com/emoubarak/account-state-check/actions/workflows/tests.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-3a9bff)](LICENSE)
+[![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-3a9bff)](pyproject.toml)
+![Agents](https://img.shields.io/badge/agents-open%20SKILL.md-7c5cff)
 
-- **The exact account.** A throw-away one in the state you need, deleted at the end of the run.
-- **The database gives the verdict.** A browser agent follows a plain-English goal; a SQL query says whether it worked.
-- **Phone screens behind the sign-in.** It reports popups that stick out, covered buttons and cut-off text.
+<p>
+  <a href="#install">Install</a> ·
+  <a href="#quick-start-try-the-demo-in-two-minutes">2-Min Demo</a> ·
+  <a href="#the-agent-says-done-the-database-decides">How It Works</a> ·
+  <a href="#does-a-lapsed-users-paywall-fit-on-a-phone">Mobile Checks</a>
+</p>
+
+<img src="docs/demo.gif" alt="account-state-check audit on the bundled demo app: PASS, then FAIL once a silent billing regression ships" width="100%">
+
+</div>
+
+---
+
+- **Exact throwaway account state:** free, paid, lapsed, team member, or stranger, created fresh and cleaned up at the end of the run.
+- **Database as judge:** a browser agent follows a plain-English goal; SQL queries decide whether permissions, paywalls, and RLS actually held.
+- **Authenticated mobile layout checks:** catches overflowing paywalls, covered buttons, and cut-off text behind login screens.
 
 ## Install
 
-Choose the folder where your agent looks for skills (`~/.agents/skills/account-state-check/`, or for Claude Code
-`~/.claude/skills/account-state-check/`, or `.claude/skills/account-state-check/` in one repository). Then, in your project:
+Choose your coding agent's skills folder (`~/.agents/skills/account-state-check/` or your harness's equivalent). Then, in your project:
 
 ```bash
 SKILL=~/.agents/skills/account-state-check     # or the folder you chose above
