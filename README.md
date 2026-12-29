@@ -4,7 +4,7 @@
 
 **AI browser-agent E2E testing for staging apps, where your database gives the real pass/fail verdict.**
 
-[![Tests](https://github.com/emoubarak/account-state-check/actions/workflows/tests.yml/badge.svg)](https://github.com/emoubarak/account-state-check/actions/workflows/tests.yml)
+[![Tests](https://github.com/mahdidaemon/account-state-check/actions/workflows/tests.yml/badge.svg)](https://github.com/mahdidaemon/account-state-check/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-3a9bff)](LICENSE)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-3a9bff)](pyproject.toml)
 ![Agents](https://img.shields.io/badge/agents-open%20SKILL.md-7c5cff)
@@ -32,7 +32,7 @@ Choose your coding agent's skills folder (`~/.agents/skills/account-state-check/
 
 ```bash
 SKILL=~/.agents/skills/account-state-check     # or the folder you chose above
-git clone https://github.com/emoubarak/account-state-check "$SKILL"
+git clone https://github.com/mahdidaemon/account-state-check "$SKILL"
 uv run --project "$SKILL" account-state-check init     # account-state-check.toml + hooks + checks
 ```
 
@@ -47,7 +47,7 @@ decision backend (`TYPESAFE_API_KEY` for jev's decision model, https://docs.type
 Configuration).
 
 ```bash
-git clone https://github.com/emoubarak/account-state-check.git
+git clone https://github.com/mahdidaemon/account-state-check.git
 cd account-state-check/examples/demo-app
 export TYPESAFE_API_KEY=...                           # for audit; doctor makes no model call
 python3 server.py &                                   # "Launchpad", a tiny app with a free-plan gate
@@ -176,7 +176,7 @@ This project was called **jev-check** until November 2026. Nothing breaks for ex
 
 | Before | Now | Old name still works? |
 |---|---|---|
-| repo `emoubarak/jev-check` | `emoubarak/account-state-check` | yes, GitHub redirects. Run `git remote set-url origin https://github.com/emoubarak/account-state-check.git` |
+| repo `emoubarak/jev-check` | `emoubarak/account-state-check` | yes, GitHub redirects. Run `git remote set-url origin https://github.com/mahdidaemon/account-state-check.git` |
 | command `jevcheck` | `account-state-check` | yes, `jevcheck` prints a deprecation warning and runs the new command |
 | Python package `jevcheck` | `account_state_check` | yes, `from jevcheck import Check, result, ...` forwards (with a `DeprecationWarning`) |
 | config `jevcheck.toml` | `account-state-check.toml` | yes, still found if the new file is absent |
