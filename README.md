@@ -1,30 +1,29 @@
 <div align="center">
 
+<img src="docs/hero.webp" alt="A small AI agent proudly shows a green check mark. A large database looks down at it and answers with a red cross." width="100%">
+
 # account-state-check
 
-**AI browser-agent E2E testing for staging apps, where your database gives the real pass/fail verdict.**
+**The agent says "done". Your database decides.**
 
 [![Tests](https://github.com/mahdidaemon/account-state-check/actions/workflows/tests.yml/badge.svg)](https://github.com/mahdidaemon/account-state-check/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-3a9bff)](LICENSE)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-3a9bff)](pyproject.toml)
 ![Agents](https://img.shields.io/badge/agents-open%20SKILL.md-7c5cff)
 
-<p>
-  <a href="#install">Install</a> ·
-  <a href="#quick-start-try-the-demo-in-two-minutes">2-Min Demo</a> ·
-  <a href="#the-agent-says-done-the-database-decides">How It Works</a> ·
-  <a href="#does-a-lapsed-users-paywall-fit-on-a-phone">Mobile Checks</a>
-</p>
-
-<img src="docs/demo.gif" alt="account-state-check audit on the bundled demo app: PASS, then FAIL once a silent billing regression ships" width="100%">
+[Install](#install) · [Two-minute demo](#quick-start-try-the-demo-in-two-minutes) · [How it works](#the-agent-says-done-the-database-decides) · [Phone checks](#does-a-lapsed-users-paywall-fit-on-a-phone)
 
 </div>
 
----
+An AI browser agent signs in to your **staging app** as a free, paid, lapsed or team account, and follows a goal written in plain English. Then a SQL query on your database says whether it really worked.
 
-- **Exact throwaway account state:** free, paid, lapsed, team member, or stranger, created fresh and cleaned up at the end of the run.
-- **Database as judge:** a browser agent follows a plain-English goal; SQL queries decide whether permissions, paywalls, and RLS actually held.
-- **Authenticated mobile layout checks:** catches overflowing paywalls, covered buttons, and cut-off text behind login screens.
+| | |
+|---|---|
+| **The right account, every time** | Free, paid, lapsed, team member or stranger: created for the run, deleted after it. |
+| **A verdict you can trust** | SQL decides whether paywalls, permissions and RLS held. The agent's word does not count. |
+| **Screens behind the login** | Finds paywalls that overflow a phone, covered buttons and cut-off text. |
+
+<img src="docs/demo.gif" alt="account-state-check audit on the bundled demo app: PASS, then FAIL once a silent billing regression ships" width="100%">
 
 ## Install
 
@@ -171,12 +170,15 @@ give it no tools.
 
 ## Renamed from jev-check
 
+<details>
+<summary>Coming from <code>jev-check</code>? Old names still work. What changed</summary>
+
 This project was called **jev-check** until November 2026. Nothing breaks for existing installs
 (the old GitHub URL redirects):
 
 | Before | Now | Old name still works? |
 |---|---|---|
-| repo `emoubarak/jev-check` | `emoubarak/account-state-check` | yes, GitHub redirects. Run `git remote set-url origin https://github.com/mahdidaemon/account-state-check.git` |
+| repo `emoubarak/jev-check` | `mahdidaemon/account-state-check` | yes, GitHub redirects. Run `git remote set-url origin https://github.com/mahdidaemon/account-state-check.git` |
 | command `jevcheck` | `account-state-check` | yes, `jevcheck` prints a deprecation warning and runs the new command |
 | Python package `jevcheck` | `account_state_check` | yes, `from jevcheck import Check, result, ...` forwards (with a `DeprecationWarning`) |
 | config `jevcheck.toml` | `account-state-check.toml` | yes, still found if the new file is absent |
@@ -188,6 +190,8 @@ This project was called **jev-check** until November 2026. Nothing breaks for ex
 `account_state_check_checks.py`, and the scaffolded test accounts use the `asc-` e-mail prefix instead
 of `jev-`. The tool reads no product-specific environment variable, so there is nothing to
 migrate there. The aliases will be removed in a future major version.
+
+</details>
 
 ## Requirements
 
@@ -217,6 +221,9 @@ default.
 
 ## Data sources
 
+<details>
+<summary>Where each piece of data comes from</summary>
+
 External pages checked 2026-12-24.
 
 - What the account sees: your staging app, in a dedicated Chrome driven over the DevTools protocol. No API reports what a signed-in user sees on screen.
@@ -224,6 +231,8 @@ External pages checked 2026-12-24.
 - Next action: [TypeSafe API](https://docs.typesafe.ai/introduction/quickstart.md) or your `[engine]`, which receives the goal and the page content.
 - Typed text: your `[engine]`, or jev's helper on the endpoint named by `TEXT_MODEL_BASE_URL`.
 - Screenshots: [GitHub REST API](https://docs.github.com/en/rest/repos/contents) through `gh`.
+
+</details>
 
 ## FAQ
 
