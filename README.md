@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/hero.webp" alt="A small AI agent proudly shows a green check mark. A large database looks down at it and answers with a red cross." width="100%">
+<img src="docs/hero.webp" alt="A browser window shows a green check mark, but the database it is linked to answers with a red cross." width="100%">
 
 # account-state-check
 
