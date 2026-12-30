@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/hero.webp" alt="A browser window shows a green check mark, but the database it is linked to answers with a red cross." width="100%">
+<img src="docs/hero.webp" alt="The agent says it works, the database says no: the app shows Draft project as live, the SQL check fails because a free account got past the paywall." width="100%">
 
 # account-state-check
 
